@@ -1,109 +1,50 @@
-# 🏀 NBA All-Star Shot Clock Controller V2
+![Capa do OSC Museu: símbolo de reprodução e ondas de sinal em dourado](assets/capa-readme.png)
 
-A responsive web-based shot clock controller designed for tablet use, featuring real-time OSC (Open Sound Control) communication for integrating with media servers (e.g., Resolume Arena).
+# OSC Museu
 
-## 📱 APK Android sem servidor
+Aplicativo Android para acionar conteúdo em instalações interativas por OSC. Um vídeo em tela cheia funciona como botão: ao tocá-lo, o tablet envia um comando OSC pela rede e apresenta um vídeo de espera antes de liberar o próximo acionamento.
 
-O projeto também pode rodar como APK Android sem o servidor Node. No Android, o toque no vídeo chama o plugin nativo `OscPlugin`, que envia diretamente por UDP o comando OSC `/composition/columns/2/connect` com valor `1` para `172.30.4.106`, `172.30.4.107` e `172.30.4.108`, na porta `7000`.
+## Instalação
 
-O código web continua em `src/`; o projeto Android nativo está em `android/`. Os dois permanecem no código-fonte e podem ser alterados.
+Baixe o APK disponível nas [Releases](https://github.com/betoarts/OSC-Museu/releases) e instale-o no tablet Android. A versão disponibilizada é um APK de teste assinado em modo debug. O tablet precisa alcançar os equipamentos OSC pela rede.
 
-### Preparação sem Android Studio
+## Como usar
 
-Instale somente os componentes de linha de comando:
+1. Abra o OSC Museu e toque no vídeo para enviar o comando.
+2. Durante a espera, o segundo vídeo é reproduzido uma vez e permanece no quadro final.
+3. Após o tempo configurado, o vídeo inicial volta a ficar disponível.
 
-- JDK 21 ou superior, com `JAVA_HOME` definido;
-- Android SDK Command-line Tools, Android SDK Platform API 35, Build-Tools e Platform-Tools;
-- `ANDROID_HOME` ou `ANDROID_SDK_ROOT` apontando para o Android SDK.
+Para abrir as configurações, mantenha pressionado o **canto superior direito por 3 segundos**. No menu é possível editar o endereço OSC, a porta UDP, os destinos IPv4 e o tempo de espera, além de selecionar vídeos armazenados no tablet. As configurações e cópias dos vídeos ficam no armazenamento do aplicativo; limpar seus dados ou desinstalá-lo pode removê-los.
 
-Em vez de configurar manualmente, o projeto fornece um instalador para os componentes de linha de comando:
+O Android envia OSC diretamente, sem servidor externo. A troca de tela não confirma a entrega do pacote UDP: verifique o recebimento no equipamento.
+
+## Configuração inicial
+
+| Item | Valor padrão |
+| --- | --- |
+| Endereço OSC | `/composition/columns/2/connect` |
+| Argumento | inteiro `1` |
+| Porta UDP | `7000` |
+| Destinos | `172.30.4.106`, `172.30.4.107`, `172.30.4.108` |
+| Espera | 20 segundos |
+
+## Gerar o APK
+
+No Windows, são necessários Node.js, JDK 21 e Android SDK com API 35 e Build-Tools. Não é necessário Android Studio.
 
 ```powershell
-npm run android:sdk
-```
-
-Ele baixa as Command-line Tools oficiais, aceita as licenças e instala Platform-Tools, API 35 e Build-Tools. Feche e abra o PowerShell após a instalação.
-
-O script de build também reconhece automaticamente o SDK padrão em `%LOCALAPPDATA%\Android\Sdk` e cria `android/local.properties` quando necessário.
-
-### Gerar o APK
-
-```powershell
+npm install
 npm run android:apk
 ```
 
-O script atualiza a interface, sincroniza os assets com `android/` e gera o APK de teste em `android/app/build/outputs/apk/debug/app-debug.apk`. Esse APK pode ser instalado diretamente no tablet Android.
+O APK de teste é gerado em `android/app/build/outputs/apk/debug/app-debug.apk`. O comando `npm run android:sdk` instala os componentes do SDK e aceita suas licenças. Para release de produção, configure uma chave própria de assinatura; `npm run android:apk:release` gera um APK sem assinatura.
 
-Para gerar um artefato de release ainda sem assinatura:
+## Projeto e documentação
 
-```powershell
-npm run android:apk:release
-```
+- `src/`: interface, configurações e fluxo dos vídeos.
+- `android/`: projeto nativo e plugin de envio OSC/UDP.
+- `video/`: vídeos padrão incorporados ao aplicativo.
+- `server.js`: servidor necessário apenas para a versão web.
+- [Documentação completa](DOCUMENTACAO_OSC_MUSEU.md): operação, manutenção e solução de problemas.
 
-Para distribuir um APK de release, configure uma chave de assinatura antes de instalá-lo.
-
-## ✨ Features
-
-- **Progressive Shot Clock:** Counts upwards from 0.0s.
-- **Tablet-First Design:** Optimized landscape layout, touch-friendly buttons, and fluid responsive sizing.
-- **Real-Time OSC Control:** Sends Play/Stop commands to multiple IP addresses simultaneously.
-- **Live Sync:** Web interface stays in sync with server state via Socket.io.
-- **Auto-Reset:** Stopping the clock automatically resets the timer to 0.
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v16+)
-- PC/Mac connected to the same network as the target media servers.
-
-### Installation
-
-1. Clone or download this repository.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-### Running the Application
-
-Start both the web server and the OSC backend with a single command:
-
-```bash
-npm run dev
-```
-
-- **Frontend:** Access via `http://YOUR_PC_IP:5173` on your tablet.
-- **Backend:** Runs on port `3000` (handles OSC & WebSocket).
-
-> **Tip:** The terminal will show the exact local IP address to use on your tablet (e.g., `http://192.168.1.15:5173`).
-
-## 📡 OSC Configuration
-
-The application is configured to broadcast OSC messages to the following static IPs on port **7000**:
-
-| Target Device | IP Address |
-| :--- | :--- |
-| **#skl001** | `172.30.4.106` |
-| **#skl002** | `172.30.4.107` |
-| **#skl003** | `172.30.4.108` |
-
-### OSC Addresses
-
-| Action | OSC Address | Value |
-| :--- | :--- | :--- |
-| **Play** | `/composition/columns/2/connect` | `1` |
-| **Stop** | `/composition/columns/1/connect` | `1` |
-
-To change these IPs or addresses, edit `server.js`.
-
-## 🛠️ Tech Stack
-
-- **Frontend:** Vite, Vanilla JS, Tailwind CSS
-- **Backend:** Node.js, Express
-- **Communication:** Socket.io (Web <-> Node), node-osc (Node <-> Media Server)
-
-## 📱 Mobile/Tablet Usage
-
-- **Add to Home Screen:** For the best experience, open the URL in Safari (iPad) or Chrome (Android) and select "Add to Home Screen" to run it in fullscreen app mode.
-- **Orientation:** Designed strictly for **Landscape** mode.
+Para executar a versão web com servidor local, use `npm run dev`. A configuração OSC da versão web fica em `server.js` e é independente da configuração salva no tablet.
