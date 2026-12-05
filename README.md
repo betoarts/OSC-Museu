@@ -48,3 +48,7 @@ O APK de teste é gerado em `android/app/build/outputs/apk/debug/app-debug.apk`.
 - [Documentação completa](DOCUMENTACAO_OSC_MUSEU.md): operação, manutenção e solução de problemas.
 
 Para executar a versão web com servidor local, use `npm run dev`. A configuração OSC da versão web fica em `server.js` e é independente da configuração salva no tablet.
+
+## Licença
+
+Este projeto está disponível sob a [Licença MIT](LICENSE).
