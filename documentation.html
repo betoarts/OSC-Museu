@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA All-Star Shot Clock Controller - Documentation</title>
+    <style>
+        :root {
+            --primary: #17408B;
+            --secondary: #C9082A;
+            --bg: #f8f9fa;
+            --text: #333;
+            --code-bg: #e9ecef;
+            --border: #dee2e6;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #4dabf7;
+                --secondary: #fa5252;
+                --bg: #1a1a1a;
+                --text: #e9ecef;
+                --code-bg: #2d2d2d;
+                --border: #444;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.3rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+        }
+
+        a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: var(--code-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        th {
+            background: var(--code-bg);
+            color: var(--primary);
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--secondary);
+            margin: 1rem 0;
+            padding: 0.5rem 1rem;
+            background: var(--code-bg);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🏀 NBA All-Star Shot Clock Controller V2</h1>
+
+    <p>A responsive web-based shot clock controller designed for tablet use, featuring real-time OSC (Open Sound
+        Control) communication for integrating with media servers (e.g., Resolume Arena).</p>
+
+    <h2>✨ Features</h2>
+    <ul>
+        <li><strong>Progressive Shot Clock:</strong> Counts upwards from 0.0s.</li>
+        <li><strong>Tablet-First Design:</strong> Optimized landscape layout, touch-friendly buttons, and fluid
+            responsive sizing.</li>
+        <li><strong>Real-Time OSC Control:</strong> Sends Play/Stop commands to multiple IP addresses simultaneously.
+        </li>
+        <li><strong>Live Sync:</strong> Web interface stays in sync with server state via Socket.io.</li>
+        <li><strong>Auto-Reset:</strong> Stopping the clock automatically resets the timer to 0.</li>
+    </ul>
+
+    <h2>🚀 Getting Started</h2>
+
+    <h3>Prerequisites</h3>
+    <ul>
+        <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v16+)</li>
+        <li>PC/Mac connected to the same network as the target media servers.</li>
+    </ul>
+
+    <h3>Installation</h3>
+    <ol>
+        <li>Clone or download this repository.</li>
+        <li>Install dependencies:
+            <pre><code>npm install</code></pre>
+        </li>
+    </ol>
+
+    <h3>Running the Application</h3>
+    <p>Start both the web server and the OSC backend with a single command:</p>
+    <pre><code>npm run dev</code></pre>
+    <ul>
+        <li><strong>Frontend:</strong> Access via <code>http://YOUR_PC_IP:5173</code> on your tablet.</li>
+        <li><strong>Backend:</strong> Runs on port <code>3000</code> (handles OSC & WebSocket).</li>
+    </ul>
+    <blockquote><strong>Tip:</strong> The terminal will show the exact local IP address to use on your tablet (e.g.,
+        <code>http://192.168.1.15:5173</code>).</blockquote>
+
+    <h2>📡 OSC Configuration</h2>
+    <p>The application is configured to broadcast OSC messages to the following static IPs on port
+        <strong>7000</strong>:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Target Device</th>
+                <th>IP Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>#skl001</strong></td>
+                <td><code>172.30.4.106</code></td>
+            </tr>
+            <tr>
+                <td><strong>#skl002</strong></td>
+                <td><code>172.30.4.107</code></td>
+            </tr>
+            <tr>
+                <td><strong>#skl003</strong></td>
+                <td><code>172.30.4.108</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>OSC Addresses</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Action</th>
+                <th>OSC Address</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Play</strong></td>
+                <td><code>/composition/columns/2/connect</code></td>
+                <td><code>1</code></td>
+            </tr>
+            <tr>
+                <td><strong>Stop</strong></td>
+                <td><code>/composition/columns/1/connect</code></td>
+                <td><code>1</code></td>
+            </tr>
+        </tbody>
+    </table>
+    <p>To change these IPs or addresses, edit <code>server.js</code>.</p>
+
+    <h2>🛠️ Tech Stack</h2>
+    <ul>
+        <li><strong>Frontend:</strong> Vite, Vanilla JS, Tailwind CSS</li>
+        <li><strong>Backend:</strong> Node.js, Express</li>
+        <li><strong>Communication:</strong> Socket.io (Web &lt;-&gt; Node), node-osc (Node &lt;-&gt; Media Server)</li>
+    </ul>
+
+    <h2>📱 Mobile/Tablet Usage</h2>
+    <ul>
+        <li><strong>Add to Home Screen:</strong> For the best experience, open the URL in Safari (iPad) or Chrome
+            (Android) and select "Add to Home Screen" to run it in fullscreen app mode.</li>
+        <li><strong>Orientation:</strong> Designed strictly for <strong>Landscape</strong> mode.</li>
+    </ul>
+
+    <footer style="margin-top: 4rem; text-align: center; color: var(--text); opacity: 0.6; font-size: 0.9rem;">
+        <p>Documentation generated for NBA All-Star Shot Clock Controller.</p>
+    </footer>
+
+</body>
+
+</html>

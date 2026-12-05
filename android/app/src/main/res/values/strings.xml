@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OSC Museu</string>
+    <string name="title_activity_main">OSC Museu</string>
+    <string name="package_name">com.nbaallstar.osccontroller</string>
+    <string name="custom_url_scheme">com.nbaallstar.osccontroller</string>
+</resources>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, user-scalable=no" name="viewport" />
+    <title>OSC Museu</title>
+</head>
+
+<body>
+    <button id="play-btn" class="video-trigger" type="button" aria-label="Reproduzir e enviar comando OSC">
+        <video id="play-video" autoplay muted loop playsinline>
+            <source src="/intro.mp4" type="video/mp4">
+        </video>
+    </button>
+
+    <section id="waiting-screen" class="waiting-screen" hidden aria-label="Aguardando próximo acionamento">
+        <video id="waiting-video" autoplay muted playsinline>
+            <source src="/waiting.mp4" type="video/mp4">
+        </video>
+    </section>
+
+    <button id="settings-trigger" class="settings-trigger" type="button" aria-label="Mantenha pressionado para abrir configurações" hidden></button>
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+        <form id="settings-form">
+            <h1 id="settings-title">Configurações OSC</h1>
+            <label>Endereço OSC <input name="address" required autocomplete="off" maxlength="255"></label>
+            <label>Porta UDP <input name="port" type="number" required min="1" max="65535" inputmode="numeric"></label>
+            <label>Destinos IPv4 <textarea name="hosts" required rows="4" spellcheck="false"></textarea><small>Um endereço IP por linha.</small></label>
+            <label>Tempo de espera (segundos) <input name="cooldown" type="number" required min="0" max="86400" step="1" inputmode="numeric"></label>
+            <fieldset class="video-settings">
+                <legend>Vídeos do tablet</legend>
+                <label>Vídeo inicial <input name="playFile" type="file" accept="video/*"><small id="play-file-name">Padrão do aplicativo</small></label>
+                <label class="reset-video"><input name="resetPlay" type="checkbox"> Restaurar vídeo inicial padrão</label>
+                <label>Vídeo de espera <input name="waitingFile" type="file" accept="video/*"><small id="waiting-file-name">Padrão do aplicativo</small></label>
+                <label class="reset-video"><input name="resetWaiting" type="checkbox"> Restaurar vídeo de espera padrão</label>
+                <small>Selecione um arquivo de vídeo compatível com o tablet. Uma cópia será salva no aplicativo ao tocar em Salvar.</small>
+            </fieldset>
+            <p id="settings-error" role="alert"></p>
+            <div class="settings-actions"><button type="button" id="settings-cancel">Cancelar</button><button type="submit">Salvar</button></div>
+        </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
