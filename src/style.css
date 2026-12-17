@@ -20,6 +20,9 @@ body {
   background: #000;
   cursor: pointer;
   touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .video-trigger:focus-visible {
@@ -28,6 +31,7 @@ body {
 }
 
 .video-trigger video {
+  pointer-events: none;
   display: block;
   width: 100%;
   height: 100%;

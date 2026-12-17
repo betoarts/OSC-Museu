@@ -1,6 +1,7 @@
 import { io } from 'socket.io-client';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import './style.css';
+import { bindPlayInput } from './play-input.js';
 
 const DEFAULT_SETTINGS = { address: '/composition/columns/2/connect', port: 7000, hosts: ['172.30.4.106', '172.30.4.107', '172.30.4.108'], cooldown: 20 };
 const SETTINGS_KEY = 'osc-museu-settings-v1';
@@ -227,7 +228,7 @@ async function sendPlayCommand() {
     socket.emit('play');
 }
 
-playButton.addEventListener('click', () => {
+bindPlayInput(playButton, () => {
     if (Date.now() < playAvailableAt) {
         return;
     }
