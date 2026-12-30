@@ -8,6 +8,8 @@ Também existe uma versão web para execução em navegador. Nessa versão, o na
 
 ## Operação no tablet
 
+Para preparar o Fire com inicialização automática e bloqueio via Fully Kiosk, consulte [Configuração do tablet com Fully Kiosk](CONFIGURACAO_TABLET_FULLY.md).
+
 1. Conecte o tablet à rede que permite acesso aos equipamentos OSC.
 2. Abra **OSC Museu**. O vídeo inicial aparece em tela cheia e se repete.
 3. Toque em qualquer parte do vídeo para acionar o comando Play.
@@ -19,6 +21,8 @@ O intervalo é mantido na memória da página; reiniciar o aplicativo ou recarre
 ## Configuração OSC
 
 No Android, mantenha pressionado o canto superior direito da tela por três segundos para abrir o menu oculto. Edite o endereço OSC, a porta UDP, os destinos IPv4 (um por linha) e o tempo de espera em segundos; depois toque em **Salvar**. Os valores ficam gravados no armazenamento local do aplicativo e continuam disponíveis após fechá-lo. Apagar os dados do aplicativo ou desinstalá-lo pode remover essas configurações. Alterações aplicam-se ao próximo acionamento; uma espera já iniciada mantém o prazo original. O menu está disponível no APK Android; a versão web usa a configuração do servidor.
+
+O menu mostra também os **acionamentos registrados** neste tablet. Conta cada toque aceito após o tempo de espera, mesmo que o envio OSC falhe; não identifica pessoas únicas nem confirma o recebimento. Começa em zero na instalação desta versão, não recupera acionamentos anteriores e pode ser apagado ao limpar os dados ou desinstalar o aplicativo.
 
 ### Trocar vídeos no tablet
 

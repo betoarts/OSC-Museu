@@ -24,6 +24,7 @@
     <dialog id="settings-dialog" aria-labelledby="settings-title">
         <form id="settings-form">
             <h1 id="settings-title">Configurações OSC</h1>
+            <p class="activation-counter">Acionamentos registrados: <strong id="activation-count">0</strong><small>Conta os acionamentos aceitos neste tablet, não usuários únicos nem confirmações de recebimento.</small></p>
             <label>Endereço OSC <input name="address" required autocomplete="off" maxlength="255"></label>
             <label>Porta UDP <input name="port" type="number" required min="1" max="65535" inputmode="numeric"></label>
             <label>Destinos IPv4 <textarea name="hosts" required rows="4" spellcheck="false"></textarea><small>Um endereço IP por linha.</small></label>

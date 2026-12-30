@@ -62,6 +62,7 @@ body {
 #settings-dialog input, #settings-dialog textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; border: 1px solid #777; border-radius: 6px; background: #111; color: white; font: inherit; }
 #settings-dialog small { display: block; margin-top: 4px; color: #bbb; font-weight: 400; }
 #settings-error { color: #ffb4b4; }
+.activation-counter { padding: 12px; border: 1px solid #555; border-radius: 8px; background: #111; }
 .settings-actions { display: flex; justify-content: flex-end; gap: 10px; }
 .settings-actions button { min-height: 44px; padding: 8px 16px; border: 1px solid #888; border-radius: 6px; color: white; background: #333; font: inherit; }
 .settings-actions button[type="submit"] { background: #17408b; }

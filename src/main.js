@@ -2,6 +2,7 @@ import { io } from 'socket.io-client';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import './style.css';
 import { bindPlayInput } from './play-input.js';
+import { readActivationCount, recordActivation } from './activation-counter.js';
 
 const DEFAULT_SETTINGS = { address: '/composition/columns/2/connect', port: 7000, hosts: ['172.30.4.106', '172.30.4.107', '172.30.4.108'], cooldown: 20 };
 const SETTINGS_KEY = 'osc-museu-settings-v1';
@@ -125,6 +126,13 @@ function validSettings(value) {
 }
 
 function openSettings() {
+    const countDisplay = document.getElementById('activation-count');
+    try {
+        countDisplay.textContent = readActivationCount(localStorage).toLocaleString('pt-BR');
+    } catch (error) {
+        countDisplay.textContent = 'Indisponível';
+        console.error('Não foi possível ler o contador:', error);
+    }
     const fields = settingsForm.elements;
     fields.address.value = settings.address;
     fields.port.value = settings.port;
@@ -235,6 +243,11 @@ bindPlayInput(playButton, () => {
 
     const cooldownMs = settings.cooldown * 1000;
     playAvailableAt = Date.now() + cooldownMs;
+    try {
+        recordActivation(localStorage);
+    } catch (error) {
+        console.error('Não foi possível salvar o contador:', error);
+    }
     showWaitingScreen();
     clearTimeout(cooldownTimer);
     cooldownTimer = setTimeout(restorePlayScreen, cooldownMs);

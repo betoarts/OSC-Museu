@@ -46,6 +46,7 @@ O APK de teste é gerado em `android/app/build/outputs/apk/debug/app-debug.apk`.
 - `video/`: vídeos padrão incorporados ao aplicativo.
 - `server.js`: servidor necessário apenas para a versão web.
 - [Documentação completa](DOCUMENTACAO_OSC_MUSEU.md): operação, manutenção e solução de problemas.
+- [Configuração do tablet com Fully Kiosk](CONFIGURACAO_TABLET_FULLY.md): inicialização automática, bloqueio e testes.
 
 Para executar a versão web com servidor local, use `npm run dev`. A configuração OSC da versão web fica em `server.js` e é independente da configuração salva no tablet.
 
